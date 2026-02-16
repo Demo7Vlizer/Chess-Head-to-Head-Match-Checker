@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chess Head-to-Head Match Checker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <div style="flex: 1;"></div>
+                <div style="flex: 1; text-align: center;">
+                    <h1>♟️ Chess Head-to-Head Match Checker</h1>
+                    <p>Check if players played against each other on a specific date</p>
+                </div>
+                <div style="flex: 1; display: flex; justify-content: flex-end;">
+                    <label class="theme-toggle">
+                        <input type="checkbox" id="themeToggle">
+                        <span class="toggle-slider">
+                            <span class="toggle-icon">🌙</span>
+                            <span class="toggle-icon">☀️</span>
+                        </span>
+                    </label>
+                </div>
+            </div>
+        </header>
+
+        <!-- Tab Navigation -->
+        <div class="tabs">
+            <button class="tab-button active" data-tab="single">Single Match</button>
+            <button class="tab-button" data-tab="bulk">Bulk Match (Excel)</button>
+        </div>
+
+        <!-- Single Match Form -->
+        <div id="singleMatchTab" class="tab-content active">
+            <div class="form-container">
+                <form id="matchForm">
+                    <div class="input-group">
+                        <label for="username1">Player 1 Username:</label>
+                        <input type="text" id="username1" name="username1" required placeholder="Enter first player's username">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="username2">Player 2 Username:</label>
+                        <input type="text" id="username2" name="username2" required placeholder="Enter second player's username">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="date">Date:</label>
+                        <input type="date" id="date" name="date" required>
+                    </div>
+
+                    <button type="submit" id="checkButton">Check Match</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Bulk Match Form -->
+        <div id="bulkMatchTab" class="tab-content">
+            <div class="form-container">
+                <form id="bulkMatchForm">
+                    <div class="bulk-input-section">
+                        <div class="bulk-input-group">
+                            <label for="side1Players">Side 1 Players (paste from Excel):</label>
+                            <textarea id="side1Players" name="side1Players" rows="8" placeholder="Paste player usernames here (one per line or separated by commas/tabs)&#10;Example:&#10;player1&#10;player2&#10;player3"></textarea>
+                            <span class="player-count" id="side1Count">0 players</span>
+                        </div>
+
+                        <div class="bulk-input-group">
+                            <label for="side2Players">Side 2 Players (paste from Excel):</label>
+                            <textarea id="side2Players" name="side2Players" rows="8" placeholder="Paste player usernames here (one per line or separated by commas/tabs)&#10;Example:&#10;player4&#10;player5&#10;player6"></textarea>
+                            <span class="player-count" id="side2Count">0 players</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="bulkDate">Date:</label>
+                        <input type="date" id="bulkDate" name="bulkDate" required>
+                    </div>
+
+                    <button type="submit" id="bulkCheckButton">Check All Matches</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p id="loadingText">Searching for matches...</p>
+            <div id="progressBar" class="progress-bar hidden">
+                <div id="progressFill" class="progress-fill"></div>
+            </div>
+        </div>
+
+        <div id="results" class="results hidden"></div>
+
+        <div id="error" class="error hidden"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
